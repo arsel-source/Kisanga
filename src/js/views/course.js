@@ -59,19 +59,21 @@ function lessonList(i) {
       );
     }).join("");
   }
-  return L.map(function (l, k) {
+  var out = "", lockedShown = false;
+  L.forEach(function (l, k) {
     if (k > 0 && !u && !COURSES[i].free) {
-      return (
-        '<div class="box soft" style="margin:8px 0"><div style="display:flex;gap:12px;align-items:center">🔒 <span>' +
-        dayLabel(i, k) + l.t + ' <span class="mut sm">· ' + l.min + ' min</span></span><span class="tag" style="margin-left:auto">Members</span></div>' +
-        (l.practice ? '<p class="mut sm" style="margin:8px 0 0">You’ll practice: ' + esc(l.practice) + "</p>" : "") +
-        '<div class="row" style="margin-top:10px">' +
-        (previewOK() ? '<button class="sec" data-trial="1">Try free</button>' : "") +
-        '<a class="btn sec" href="#membership">See plans</a></div></div>'
-      );
+      out += '<div class="sm" style="display:flex;gap:10px;align-items:center;padding:11px 2px;border-top:1px solid var(--line,#e5e5e5)">🔒 <span style="flex:1">' + dayLabel(i, k) + l.t + '</span><span class="mut sm">' + l.min + " min</span></div>";
+      if (!lockedShown) lockedShown = true;
+      if (k == L.length - 1 || false) {
+        out += '<div class="box soft" style="margin:14px 0"><b>The rest is for members.</b><p class="mut sm" style="margin:6px 0 10px">Each lesson has a practice task you can do with a phone.</p><div class="row">' +
+          (previewOK() ? '<button class="sec" data-trial="1">Try free</button>' : "") +
+          '<a class="btn sec" href="#membership">See plans</a></div></div>';
+      }
+      return;
     }
-    return lessonHTML(i, k, l, pr);
-  }).join("");
+    out += lessonHTML(i, k, l, pr);
+  });
+  return out;
 }
 
 /** "You finished" screen: next steps and what a plan adds. */
@@ -96,19 +98,16 @@ function course(i) {
     '<section class="page"><a class="mut" href="#learn">← Learn</a>' +
     '<div class="eye" style="margin-top:14px">' + esc(c[1]) + " · " + c[2] + " · " + c[3] + "</div>" +
     '<h1 style="font-size:42px">' + esc(c[0]) + "</h1>" +
-    '<div class="box soft">' +
+    '<p class="mut sm">' +
     (L
-      ? "Written course draft. Video lessons are not recorded yet, and the content needs expert verification before launch."
-      : "Planned course. Original lessons and footage are not recorded yet; tick lessons to preview progress tracking.") +
-    "</div>" +
+      ? "Written lessons. Videos are coming."
+      : "Coming soon. Lessons are planned but not written yet.") +
+    "</p>" +
     (L ? "<p><b>By the end:</b> " + esc(COURSES[i].outcome) + '</p><p class="mut sm">' + mins + " minutes · " + L.length + " lessons</p>" : "") +
-    "<h3>Gear</h3><p>" + esc(c[6]) + ' <span class="tag">' + c[4] + "</span></p>" +
-    "<h3>Techniques</h3><p>" + c[5].split(",").map(function (t) { return '<span class="tag">' + t + "</span>"; }).join("") + "</p>" +
+    '<p class="mut sm"><b>You need:</b> ' + esc(c[6]) + "</p>" +
     "<h3>" + (L ? "Lessons" : "Planned lessons") + " (" + n + " of " + total + ')</h3><div class="bar"><b style="width:' + (n / total) * 100 + '%"></b></div>' +
     lessonList(i) +
     (L && n == total ? finishBox(i) : "") +
-    '<h3 style="margin-top:20px">Minimal-equipment alternative</h3><p>' +
-    (c[4] == "Minimal" ? "This course already runs on minimal gear." : "Learn the principles with a window or one light and a white card, then add gear.") +
-    '</p><div class="row"><a class="btn" href="#shoot">Get guidance</a><a class="btn sec" href="#plan">Plan a project</a></div></section>'
+    '<p style="margin-top:22px"><a class="btn sec" href="#shoot">Ask a question about this</a></p></section>'
   );
 }

@@ -19,12 +19,17 @@ function lessonsOf(i) {
   return COURSES[i] ? COURSES[i].lessons : null;
 }
 
+/** "Day N: " for the guided program, "N. " for ordinary courses. */
+function dayLabel(i, k) {
+  return COURSES[i] && COURSES[i].program ? "Day " + (k + 1) + ": " : (k + 1) + ". ";
+}
+
 /** One unlocked lesson: video slot, text, practice task, Studio shortcut and Mark done. */
 function lessonHTML(i, k, l, pr) {
   var done = pr[i + "-" + k];
   return (
     "<details" + (k == 0 ? " open" : "") + "><summary>" +
-    (k + 1) + ". " + l.t +
+    dayLabel(i, k) + l.t +
     ' <span class="mut sm">· ' + l.min + " min</span>" + (done ? " ✓" : "") +
     "</summary>" +
     '<div class="box soft sm" style="margin:10px 0">🎬 Video lesson coming soon</div>' +
@@ -34,6 +39,7 @@ function lessonHTML(i, k, l, pr) {
     (l.body == null ? '<div class="box soft sm">Loading lesson…</div>' : l.body.replace("{{DIAG}}", diagWin())) +
     (l.practice ? '<div class="box"><b>Try it</b><br>' + esc(l.practice) + "</div>" : "") +
     '<div class="row">' +
+    (l.fb ? '<a class="btn" href="#path">Get feedback on your photo</a>' : "") +
     (l.studio
       ? '<button class="sec" data-vsopen="' + l.studio[0] + ":" + l.studio[1] + '">See this setup in Virtual Studio</button>'
       : "") +
@@ -57,7 +63,7 @@ function lessonList(i) {
     if (k > 0 && !u && !COURSES[i].free) {
       return (
         '<div class="box soft" style="margin:8px 0"><div style="display:flex;gap:12px;align-items:center">🔒 <span>' +
-        (k + 1) + ". " + l.t + ' <span class="mut sm">· ' + l.min + ' min</span></span><span class="tag" style="margin-left:auto">Members</span></div>' +
+        dayLabel(i, k) + l.t + ' <span class="mut sm">· ' + l.min + ' min</span></span><span class="tag" style="margin-left:auto">Members</span></div>' +
         (l.practice ? '<p class="mut sm" style="margin:8px 0 0">You’ll practice: ' + esc(l.practice) + "</p>" : "") +
         '<div class="row" style="margin-top:10px">' +
         (previewOK() ? '<button class="sec" data-trial="1">Try free</button>' : "") +
@@ -71,7 +77,10 @@ function lessonList(i) {
 /** "You finished" screen: next steps and what a plan adds. */
 function finishBox(i) {
   if (i == START_COURSE) {
-    return '<div class="box"><div class="eye">Basics complete</div><h3>You finished the basics. Nice work.</h3><p>Pick the kind of photos you want to make next:</p><div class="grid">' + [0, 4, 5].map(cardH).join("") + '</div><p class="mut sm">Lesson 1 of each course is free. A plan unlocks every lesson, unlimited AI questions, photo feedback and the Virtual Studio.</p><div class="row"><a class="btn" href="#membership">See plans</a><a class="btn sec" href="#shoot">Ask the AI</a></div></div>';
+    return '<div class="box"><div class="eye">Basics complete</div><h3>You finished the basics. Nice work.</h3><p>Pick the kind of photos you want to make next:</p><div class="grid">' + [PROGRAM_COURSE, 0, 4].map(cardH).join("") + '</div><p class="mut sm">Lesson 1 of each course is free. A plan unlocks every lesson, unlimited AI questions, photo feedback and the Virtual Studio.</p><div class="row"><a class="btn" href="#membership">See plans</a><a class="btn sec" href="#shoot">Ask the AI</a></div></div>';
+  }
+  if (i == PROGRAM_COURSE) {
+    return '<div class="box"><div class="eye">Program complete</div><h3>You finished all 14 days.</h3><p>You now have a method you can repeat. Put your day 1 photo next to your final five and see how far you came. Then choose the course for what you shoot:</p><div class="grid">' + [0, 4, 5].map(cardH).join("") + "</div></div>";
   }
   return '<div class="box soft"><b>Course complete.</b> Ask a question on Shoot and build a learning path to practice what you learned. <a href="#membership">See what the plans add.</a></div>';
 }

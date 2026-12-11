@@ -58,11 +58,12 @@ export default async (req) => {
     const r = await fetch("https://api.anthropic.com/v1/messages", {
       method: "POST",
       headers: { "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-      body: JSON.stringify({ model: process.env.ANTHROPIC_MODEL || "claude-sonnet-5-5", max_tokens: 400, system: SYS, messages: msgs }),
+      body: JSON.stringify({ model: process.env.ANTHROPIC_MODEL || "claude-sonnet-5-5", max_tokens: Number(process.env.MAX_TOKENS || 2000), system: SYS, messages: msgs }),
     });
     if (!r.ok) return out(502, { error: "AI is unavailable right now" });
     const j = await r.json();
     const text = (j.content || []).filter((c) => c.type === "text").map((c) => c.text).join("\n").trim();
+    if (!text) return out(502, { error: "AI is unavailable right now" }); // e.g. the reply budget was used up before any text
     return out(200, { text });
   } catch {
     return out(502, { error: "AI is unavailable right now" });

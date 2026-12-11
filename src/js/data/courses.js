@@ -21,10 +21,13 @@ var C = [
   ["Haunted house atmosphere video", "Haunted houses", "Videography", "Intermediate", "Advanced", "Atmospheric lighting,Low light,Camera movements", "Camera, gimbal, LED wands, fog"],
   ["Nightclub photography", "Nightclubs", "Photography", "Intermediate", "Advanced", "Low light,Atmospheric lighting", "Camera, fast lens, flash with gel"],
   ["Nightclub video, one operator", "Nightclubs", "Videography", "Intermediate", "Advanced", "Low light,Camera movements,Atmospheric lighting", "Camera, gimbal, fast lens"],
-  ["Photography basics for absolute beginners", "Foundations", "Photography", "Beginner", "Minimal", "Composition,Natural light", "A phone or any camera"]
+  ["Photography basics for absolute beginners", "Foundations", "Photography", "Beginner", "Minimal", "Composition,Natural light", "A phone or any camera"],
+  ["Photograph what you sell in 14 days", "Foundations", "Photography", "Beginner", "Minimal", "Natural light,Composition", "A phone, a window, a white sheet or card"]
 ];
 /** Index of the beginner entry course, linked from the home page and Learn. */
 var START_COURSE = 15;
+/** Index of the guided 14-day program. */
+var PROGRAM_COURSE = 16;
 var IND = [...new Set(C.map(function(c) {
   return c[1];
 }))];
@@ -198,4 +201,119 @@ COURSES[15] = {
       practice: "Run the six steps on a subject of your choice and upload your best photo for feedback.",
       brief: "Real-time first shoot with a beginner volunteer. End with three photos and a short reflection on what improved." }
   ]
+};
+
+COURSES[16] = {
+  program: true,
+  outcome: "photograph what you sell with a phone: five finished photos, a repeatable method, and a before and after to prove it.",
+  lessons: [
+  {
+    "t": "Your phone, your window, your first 10 photos",
+    "min": 6,
+    "body": "<p>You will finish this program with five photos you are proud to post. Today is the easy start: no settings, no gear to buy.</p><ul><li><b>Wipe your lens.</b> Use a soft, clean cloth. A smudge is the number one reason phone photos look hazy.</li><li><b>Find a window.</b> The bigger the window, the softer the light. Turn off the room lights and the flash.</li><li><b>Pick one item</b> from what you sell, or any object you like. Put it on a table about one meter from the window.</li></ul><p>Then take 10 photos without worrying. Move a little between each one. Tomorrow you will see why some of them already look better than others.</p>",
+    "practice": "Wipe the lens, set one item near a window, and take 10 photos. Save them all.",
+    "brief": "Open on a smudgy phone photo of a product, wipe the lens on camera, and retake it. Show the window and table setup from above. Say clearly that nothing needs to be bought."
+  },
+  {
+    "t": "Light is everything: three positions",
+    "min": 7,
+    "body": "<p>Beginners blame the camera. The real difference is almost always the light.</p><p>Soft light comes from something big, like a window or an overcast sky. It makes gentle shadows and a pleasant look. Hard light comes from something small and bright, like a lamp or midday sun. It makes sharp, dark shadows.</p><ol><li><b>Light from the front</b> (window behind you): flat, shows little shape.</li><li><b>Light from the side</b> (window to the left or right): shows texture and depth. This is your default.</li><li><b>Light from behind</b> (window behind the item): a glow around the edges, but the front can go dark.</li></ol><p>Take the same item in all three positions and compare. Most people pick the side light.</p>",
+    "practice": "Photograph your item with the window in front, at the side and behind. Pick your favorite and write one sentence on why.",
+    "brief": "Same item, three positions, shown side by side on screen. Then show harsh midday sun beside soft window light.",
+    "studio": [
+      "Product",
+      0
+    ]
+  },
+  {
+    "t": "Tap, brightness and steady hands",
+    "min": 6,
+    "body": "<p>Your phone makes most decisions for you, but you still have three controls that matter.</p><ul><li><b>Tap to focus.</b> Tap the most important part of your item. The camera sharpens there.</li><li><b>Slide the brightness.</b> After you tap, a small slider appears. Slide up for brighter, down for darker. Make the photo a little brighter than looks right on the screen.</li><li><b>Keep it steady.</b> Hold with two hands, elbows tucked in to your sides, breathe out and press. Resting your arms on a table helps even more.</li></ul><p>Blur usually means the room is too dark or the phone moved. Fix the light first, then steady your hands.</p>",
+    "practice": "Take three shots holding the phone loosely, then three with your elbows braced on a table. Compare the sharpness by zooming in.",
+    "brief": "Screen recording of tapping to focus and sliding brightness. Show a blurry photo from loose hands next to a braced one at full zoom."
+  },
+  {
+    "t": "Clean the frame",
+    "min": 6,
+    "body": "<p>A clean frame is what makes a photo look intentional. Before you press the button, scan the edges.</p><ol><li><b>Remove clutter.</b> Move anything you do not need out of the picture. Plain surfaces are easy to work with: a table, a cloth, a wall.</li><li><b>Check all four edges.</b> Look for things that poke into the frame: a cord, a hand, a bright spot.</li><li><b>Keep the lines straight.</b> Turn on your phone's grid and line up table edges and horizons.</li><li><b>Give the item room.</b> Leave a little empty space around it.</li></ol><p>Take your best photo from day 2 again with a clean frame and compare the two.</p>",
+    "practice": "Clear the background, turn on the grid, and reshoot your best day 2 photo. Compare the old and new.",
+    "brief": "A cluttered table photo, then show what you move out of the frame and the cleaned version. Show the phone grid being turned on."
+  },
+  {
+    "t": "Get closer, change height",
+    "min": 6,
+    "body": "<p>Standing far away and zooming is the most common beginner mistake. Move your feet instead of using the zoom.</p><p>Take five photos of one item:</p><ol><li>Far, to show the whole scene.</li><li>Close, so the item fills the frame.</li><li>From above, looking straight down.</li><li>From low down, at the level of the item.</li><li>Off to one side, not centered.</li></ol><p>Notice which one makes the item look best. For food, from above and at a low angle usually win. For products and cars, a slightly low angle makes them look bigger and more important.</p>",
+    "practice": "Shoot your item five ways (far, close, above, low, off-center). Choose the strongest one.",
+    "brief": "The same item filmed five ways, with a quick comment on what each does. Show moving the feet versus zooming."
+  },
+  {
+    "t": "Feedback day one",
+    "min": 7,
+    "body": "<p>Time for a second pair of eyes. Choose your best photo from days 1 to 5 and upload it for feedback.</p><p>You will get what is working and <b>one</b> thing to fix. Do only that one fix, then shoot again. One change at a time is how you actually improve, because you can see what made the difference.</p><p>Common first fixes: moving closer to the window, clearing the background, turning off room lights, and holding the phone steadier.</p>",
+    "practice": "Upload your best photo, apply the one fix you are given, and reshoot. Upload the new version too.",
+    "brief": "Walk through a real learner photo and the review it gets. Then film the reshoot and show the before and after.",
+    "fb": true
+  },
+  {
+    "t": "Color that looks true",
+    "min": 7,
+    "body": "<p>If your photos look orange, yellow or green, the cause is almost always mixed light. Your room lights and the window have different colors, and the camera cannot make both look right.</p><ul><li><b>Turn off room lights</b> when you shoot by a window.</li><li><b>Turn off the flash.</b> It makes harsh shadows and odd color.</li><li><b>Avoid colored walls near the item.</b> They reflect color onto it.</li><li><b>Check with something white.</b> If a white plate or sheet looks white in the photo, your colors are close to right.</li></ul><p>Take one photo with the room lights on and one with them off. The difference is usually obvious.</p>",
+    "practice": "Shoot one photo with room lights on and one with them off. Put something white in the frame to check the color.",
+    "brief": "Show an orange photo caused by mixed light, then the fix. Show a white card as a color check."
+  },
+  {
+    "t": "Soft light on purpose",
+    "min": 7,
+    "body": "<p>A window alone often leaves one side of your item in dark shadow. You can fix that without buying anything.</p><ul><li><b>A white sheet or card</b> on the dark side bounces light back. Hold it just out of the frame and watch the shadow soften.</li><li><b>A sheer curtain</b> on a sunny window makes harsh light soft.</li><li><b>Move the card</b> closer for a stronger effect and farther for a gentler one.</li></ul><p>Try with and without the card, then move it. Photograph each version. You are now controlling the light, not just accepting it.</p>",
+    "practice": "Take your item with no card, then with a white card on the dark side, close and far. Pick the best.",
+    "brief": "A bare window shot compared with the same shot using a card. Show the card being moved closer and farther and how the shadow changes.",
+    "studio": [
+      "Product",
+      0
+    ]
+  },
+  {
+    "t": "Your subject, part 1",
+    "min": 8,
+    "body": "<p>Now you use everything on your real subject: what you sell, serve, make or detail.</p><ol><li>Set up by the window with the room lights off.</li><li>Clear the background and check the edges.</li><li>Add a white card on the shadow side.</li><li>Tap to focus on the most important part and brighten slightly.</li><li>Brace your arms and take 15 photos, changing your distance and height.</li></ol><p>Do not delete anything yet. Tomorrow you will choose the best ones.</p>",
+    "practice": "Photograph your real product or dish using the whole method, and take at least 15 photos.",
+    "brief": "Real-time setup of a real subject in under five minutes, with a timer on screen. Do not edit out mistakes."
+  },
+  {
+    "t": "Your subject, part 2",
+    "min": 8,
+    "body": "<p>Professional sets always include three kinds of photo. Take each one today.</p><ul><li><b>The whole item</b>, clean and centered or slightly off-center. This is your main photo.</li><li><b>A detail</b>, very close, showing texture or a feature people care about.</li><li><b>In context</b>, with a hand, a table setting, a counter or a street behind it, to show how it is used.</li></ul><p>Take at least five of each. Variety gives you choices when you pick your best five.</p>",
+    "practice": "Shoot at least five whole-item photos, five details and five in context.",
+    "brief": "Three shot types filmed on one item. Show why each one earns its place."
+  },
+  {
+    "t": "Pick the best five",
+    "min": 7,
+    "body": "<p>Choosing is a skill. Strong photographers shoot a lot and keep very little.</p><ol><li>Look at all your photos from days 9 and 10 at once.</li><li>Remove any that are blurry, dark or have a distracting background.</li><li>From what is left, pick the five best.</li><li>For each, write one sentence on why it works (the light, the angle, the clean frame).</li></ol><p>If you cannot say why a photo works, it is probably not one of the five.</p>",
+    "practice": "Choose your best five from at least 30. Write one sentence on why each works.",
+    "brief": "Narrated pick of five from a contact sheet of 30. Show two rejects and say why."
+  },
+  {
+    "t": "Feedback day two",
+    "min": 7,
+    "body": "<p>Upload your five and get notes. This time look for a pattern: if the same fix shows up twice, that is your next habit to build.</p><p>Fix the two weakest photos with a quick reshoot. Often the fix is as simple as moving the item a little closer to the window or clearing one more thing from the background.</p>",
+    "practice": "Upload your five photos, then reshoot the two weakest using the feedback.",
+    "brief": "Another real review with a before and after. Point out a pattern across a learner's photos.",
+    "fb": true
+  },
+  {
+    "t": "Make it repeatable",
+    "min": 7,
+    "body": "<p>Your result should not depend on luck. Turn your method into a checklist you can run in five minutes.</p><p>Write your own list. A starting point:</p><ol><li>Wipe the lens.</li><li>Window light, room lights off.</li><li>Clear the background and check the edges.</li><li>Card on the shadow side.</li><li>Tap, brighten slightly, brace your arms.</li><li>Shoot whole, detail and in context.</li></ol><p>Print it or save it on your phone. Next time you will not have to remember anything.</p>",
+    "practice": "Write your own six-step checklist and run it on a new item in under ten minutes.",
+    "brief": "Slow run-through of the checklist on a new subject, filmed from start to finish."
+  },
+  {
+    "t": "Final project and what's next",
+    "min": 8,
+    "body": "<p>You now have a method, not just photos. Final project:</p><ol><li>Choose five photos you would post today.</li><li>Pick one before photo from day 1 and one after photo from this week.</li><li>Put them side by side. This is your proof of progress.</li></ol><p><b>What next:</b> choose the course for what you sell (food, products, clothing, cars) and build on this method. Keep your checklist, keep shooting, and ask the AI whenever a photo does not look right.</p>",
+    "practice": "Deliver five finished photos and a before and after pair.",
+    "brief": "Learner results montage, then a short guide to choosing the next course."
+  }
+]
 };

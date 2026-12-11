@@ -1,0 +1,200 @@
+/**
+ * Course catalogue. C = 16 course entries [title, industry, format, level, gear tier,
+ * techniques, gear]. COURSES holds the written lesson content, keyed by catalogue index (0, 1, 4, 5 and 15 are written drafts; 15 is the beginner entry point).
+ *
+ * NOTE: classic script (no modules). Top-level names are shared globals; load order is set in index.html.
+ */
+
+var C = [
+  ["Restaurant menu photography", "Food & restaurants", "Photography", "Beginner", "Minimal", "One-light setups,Studio lighting,Composition", "Camera, lens, one soft light, white card"],
+  ["Food and drink hero video", "Food & restaurants", "Videography", "Beginner", "Minimal", "One-light setups,Camera movements", "Camera, lens, one light, slider"],
+  ["Studio fashion photography", "Clothing & fashion", "Photography", "Beginner", "Intermediate", "Studio lighting,Composition", "Camera, lens, key light, fill light, backdrop"],
+  ["Fashion lookbook video, one light", "Clothing & fashion", "Videography", "Intermediate", "Minimal", "One-light setups,Camera movements", "Camera, lens, one light, reflector"],
+  ["Clean clothing product photography", "Products", "Photography", "Beginner", "Minimal", "One-light setups,Studio lighting,Composition", "Camera, lens, one softbox, flat surface"],
+  ["Automotive exterior photography", "Automotive detailing", "Photography", "Beginner", "Minimal", "Natural light,Outdoor shooting,Composition,Reflections", "Camera, lens, natural light, polarizer"],
+  ["Automotive commercial angles", "Automotive detailing", "Videography", "Beginner", "Minimal", "Camera movements,Outdoor shooting", "Camera, lens, handheld or optional stabilizer"],
+  ["Food truck commercial production", "Food trucks", "Videography", "Beginner", "Minimal", "Natural light,Camera movements,Low light", "Camera, lens, available light"],
+  ["Food truck street photography", "Food trucks", "Photography", "Beginner", "Minimal", "Natural light,Outdoor shooting,Composition", "Camera, lens, available light"],
+  ["Roofing and construction video", "Roofing & construction", "Videography", "Intermediate", "Intermediate", "Outdoor shooting,Camera movements", "Camera, lens, gimbal, optional drone"],
+  ["Construction progress photography", "Roofing & construction", "Photography", "Beginner", "Minimal", "Outdoor shooting,Composition", "Camera, wide lens, tripod"],
+  ["Fireworks and live event capture", "Fireworks & events", "Photography", "Intermediate", "Intermediate", "Low light,Outdoor shooting", "Camera, tripod, remote shutter, fast lens"],
+  ["Haunted house atmosphere video", "Haunted houses", "Videography", "Intermediate", "Advanced", "Atmospheric lighting,Low light,Camera movements", "Camera, gimbal, LED wands, fog"],
+  ["Nightclub photography", "Nightclubs", "Photography", "Intermediate", "Advanced", "Low light,Atmospheric lighting", "Camera, fast lens, flash with gel"],
+  ["Nightclub video, one operator", "Nightclubs", "Videography", "Intermediate", "Advanced", "Low light,Camera movements,Atmospheric lighting", "Camera, gimbal, fast lens"],
+  ["Photography basics for absolute beginners", "Foundations", "Photography", "Beginner", "Minimal", "Composition,Natural light", "A phone or any camera"]
+];
+/** Index of the beginner entry course, linked from the home page and Learn. */
+var START_COURSE = 15;
+var IND = [...new Set(C.map(function(c) {
+  return c[1];
+}))];
+var LS = ["Equipment and minimal alternative", "Setup and lighting diagram", "Camera settings and why", "Full shoot, start to finish", "Common mistakes and fixes"];
+var L0 = [
+  { t: "Equipment and a minimal alternative", b: `<p>You need less than you think: a camera or phone, one lens around 35–50 mm (equivalent), a window, and two cards.</p><ul><li><b>Light:</b> a large window, or one soft LED panel as a stand-in.</li><li><b>White card or foam board:</b> bounces light back into the shadows.</li><li><b>Black card:</b> deepens shadows and adds shape.</li><li><b>Small tripod or a stack of books:</b> keeps your framing consistent.</li></ul><p><b>Minimal alternative:</b> a phone, a window and a sheet of white paper is enough to learn every principle in this course.</p>` },
+  { t: "Setup and lighting diagram", b: `<p>Put the table about 1 m from a window and turn off the room lights so the colour of the light stays consistent. Place the dish so the window is to its side or slightly behind it; this shows texture and gloss.</p>{{DIAG}}<ol><li>Start with the window at about 90° to your lens axis (pure side light).</li><li>Add a white card on the opposite side, close to the plate, until the shadows open up.</li><li>If the image looks flat, move the card further away or add a black card on the shadow side.</li></ol>` },
+  { t: "Camera settings and why", b: `<p>Treat these as starting points and adjust from your screen.</p><ul><li><b>Aperture:</b> f/2.8 to f/4 for one hero dish with a soft background; f/5.6 to f/8 for flat-lays or several plates.</li><li><b>ISO:</b> base to 400. Raise it before letting handheld shutter drop below 1/125 s.</li><li><b>Shutter:</b> 1/125 s or faster handheld; slower is fine on a tripod if the food is still.</li><li><b>White balance:</b> set it manually (daylight, about 5500 K) so colour doesn’t drift between shots.</li><li><b>Exposure:</b> protect the highlights, then brighten slightly (about +0.3 to +0.7 EV) for a fresh look.</li></ul><p><b>Phone:</b> use the main or 2× lens, not ultra-wide. Tap the nearest edge of the food to focus and lower the exposure slider if highlights burn.</p>` },
+  { t: "Full shoot, start to finish", b: `<ol><li>Set up with a stand-in plate and take test frames, so the real dish sits under the light for only a minute.</li><li>Plate carefully, wipe the rim, and add garnish and finishing oil or sauce last.</li><li>Shoot the hero angle first, then a 45° view, an overhead frame and a close detail.</li><li>Zoom into the nearest edge of the food to check focus.</li><li>Take a clean variation with fewer props, then one with a hand or utensil for scale.</li></ol>` },
+  { t: "Common mistakes and fixes", b: `<ul><li><b>Yellow or mixed colour:</b> room lights plus window. Turn the room lights off.</li><li><b>Flat, greasy look:</b> light from the front or on-camera flash. Move the light to the side or back.</li><li><b>Distorted plates:</b> lens too wide or too close. Step back and use 35–50 mm equivalent.</li><li><b>Muddy brown food:</b> underexposed. Brighten and open the shadows with the white card.</li><li><b>Cluttered frame:</b> clear the background and check all four edges before shooting.</li></ul><p><b>Safety:</b> keep hot dishes and glassware away from table edges, and tell someone where you are when you shoot in a kitchen after hours.</p>` }
+];
+
+/* Extra lesson fields for course 0 (L0 above holds the titles and bodies). */
+var META0 = [
+  { min: 4, practice: "Gather the gear and set the table 1 m from a window. Take one test photo.", brief: "Show every item on the table, the window, the white card and the black card. Demonstrate the phone-only version." },
+  { min: 8, studio: ["Food", 0], practice: "Shoot your dish with the window at 90°, 45° and behind it. Compare the shadows and the texture.", brief: "Overhead shot of the table layout with a tape measure. Shoot one dish at three window angles. Show the white card moving closer and further." },
+  { min: 7, practice: "Shoot the same plate at f/2.8, f/4 and f/5.6 and see how much of the dish stays sharp.", brief: "Screen-record the camera or phone settings and show each setting's effect side by side." },
+  { min: 10, practice: "Do a full five-frame shoot of one dish in under 10 minutes.", brief: "Real-time shoot with a timer on screen. Show the stand-in plate swap and the plating order." },
+  { min: 6, practice: "Review your last shoot and find which mistake from this list you made.", brief: "Show five bad photos next to the fixed versions. Keep it under 6 minutes." }
+];
+
+/**
+ * Written course drafts, keyed by catalogue index in C.
+ * Lesson fields: t title, min minutes, body HTML ({{DIAG}} = lighting diagram), practice task,
+ * studio [kind, presetIndex] for the Virtual Studio button, brief = owner-only recording brief.
+ * Content needs expert review and original video before launch.
+ */
+var COURSES = {
+  0: {
+    outcome: "light, shoot and plate a restaurant dish with one window and two cards.",
+    lessons: L0.map(function (l, k) { return Object.assign({ body: l.b }, l, META0[k]); })
+  },
+  4: {
+    outcome: "photograph clothing cleanly and consistently with one soft light and a few cards.",
+    lessons: [
+      {
+        t: "What you need and why", min: 4,
+        body: `<p>Clean product photos come from control, not expensive gear.</p><ul><li><b>Light:</b> one large soft source, either a big window or a softbox.</li><li><b>White foam boards (two):</b> bounce light into the shadows.</li><li><b>Black card:</b> adds edge definition when a garment looks flat.</li><li><b>Surface:</b> a clean white sheet or table, plus a tripod or a stand that holds the camera over it.</li><li><b>Prep tools:</b> a steamer and a lint roller.</li></ul><p><b>Minimal alternative:</b> a phone, a window, white paper and a stack of books is enough to learn everything here.</p>`,
+        practice: "Set up your surface next to a window and take one test photo of any garment.",
+        brief: "Show the full kit laid out, then the phone, window and paper version. Explain what each item does in one sentence."
+      },
+      {
+        t: "Lighting a flat-lay", min: 8, studio: ["Product", 2],
+        body: `<p>Place the garment flat and put the light to one side and slightly above it, at about 45°. Put a white card on the opposite side to open the shadows. Keep the camera directly above the garment.</p><ol><li>Light from one side only, so every shadow falls the same way across the whole set.</li><li>Move the white card closer until the fabric folds still show shape but no shadow looks dark.</li><li>For hanging garments, light from the side and keep the background plain and well away from the garment.</li></ol>`,
+        practice: "Shoot one garment with the light on the left, then on the right. Choose the side that shows the fabric best and use it for the whole set.",
+        brief: "Overhead rig shot. Show the light and card positions with measurements, then compare two light directions on the same garment."
+      },
+      {
+        t: "Camera settings and consistency", min: 7,
+        body: `<p>Consistency matters more than any single setting, because a shop page needs matching photos.</p><ul><li><b>Lens:</b> 50 to 85 mm equivalent to avoid distortion at the edges.</li><li><b>Aperture:</b> f/5.6 to f/8 so the whole garment is sharp.</li><li><b>ISO and shutter:</b> base ISO on a tripod; use a 2-second timer or remote to avoid shake.</li><li><b>White balance:</b> set it manually from a gray card, not auto.</li><li><b>Exposure:</b> use the histogram and keep the whites from clipping.</li><li><b>Distance and height:</b> mark the tripod position so every garment is shot the same way.</li></ul>`,
+        practice: "Shoot three different garments from exactly the same position and settings. Check that they look like a set.",
+        brief: "Screen-record settings. Show a floor mark for the tripod and a before/after of inconsistent versus consistent photos."
+      },
+      {
+        t: "Preparing and styling the garment", min: 9,
+        body: `<ol><li>Steam out wrinkles and remove lint before you shoot. Fixing these later takes much longer.</li><li>Shape the garment: fold sleeves neatly, and use tissue paper inside to give it volume.</li><li>Use clips or tape behind the fabric to remove gaps and keep edges straight.</li><li>Shoot a set of five: front, back, close-up of the label, close-up of fabric texture and one detail such as a seam or button.</li><li>Check all four edges of the frame before every shot.</li></ol><p><b>Safety:</b> let the steamer cool before moving it, and keep cables off the floor around your tripod.</p>`,
+        practice: "Prepare and shoot one garment as a full set of five frames.",
+        brief: "Real-time prep of a creased garment: steam, shape, tissue, clips. Then show the five-shot set."
+      },
+      {
+        t: "Color accuracy and common mistakes", min: 6,
+        body: `<ul><li><b>Wrong color:</b> set white balance from a gray card and keep colored walls away from the garment.</li><li><b>Mixed light:</b> turn off room lights so only one light source touches the garment.</li><li><b>Wrinkles and lint:</b> steam and roll before every shoot.</li><li><b>Tilted or uneven frames:</b> use a level and the grid on your screen.</li><li><b>Clipped whites:</b> lower the exposure until white garments still show fabric detail.</li><li><b>Inconsistent size:</b> keep the garment the same size in frame across the whole set.</li></ul><p>Check your final colors on a phone and a laptop. If one looks different from the real fabric, fix the white balance first.</p>`,
+        practice: "Compare your photo to the real garment in daylight. Adjust until the colors match.",
+        brief: "Side-by-side of the real garment and photos with wrong and right white balance."
+      }
+    ]
+  },
+  5: {
+    outcome: "photograph a car exterior with clean reflections, strong angles and a safe routine.",
+    lessons: [
+      {
+        t: "Where to shoot and what you need", min: 5,
+        body: `<p>The location matters as much as the camera.</p><ul><li><b>Place:</b> open shade or an overcast day, with a clean, uncluttered background and nothing bright behind you that will reflect in the paint.</li><li><b>Gear:</b> your camera, a lens around 35 to 85 mm equivalent, a polarizer and a microfiber cloth. A tripod helps at dusk.</li><li><b>Car:</b> wash it first. Dirt and smudges show up in every photo.</li></ul><p><b>Safety first:</b> shoot on private or closed ground, never in live traffic, and tell someone where you are. Don't shoot alone.</p>`,
+        practice: "Find a safe location and walk around it. Note where the background is cleanest.",
+        brief: "Scout a good and a bad location. Show the safety checks: surroundings, traffic, a second person nearby."
+      },
+      {
+        t: "Light and reflections", min: 9, studio: ["Car", 3],
+        body: `<p>A car is a mirror. You can't remove reflections, but you can control what shows in them.</p><ol><li>Choose open shade or overcast light, which gives smooth, even reflections.</li><li>Move the car, not just yourself, until the reflection on the door is a clean sky gradient or a dark neutral area.</li><li>Rotate your polarizer slowly while watching the screen until the glare drops.</li><li>At golden hour, shoot with the sun behind or to the side so the paint shows shape.</li></ol><p>Avoid hard midday sun: it creates bright spots and dark patches that are hard to fix.</p>`,
+        practice: "Photograph the same car from the same spot with the polarizer at three rotations. Compare the reflections.",
+        brief: "Same car, three polarizer angles on screen. Show a good and a bad reflection of the background."
+      },
+      {
+        t: "Angles and lens choice", min: 8,
+        body: `<ul><li><b>Three-quarter front:</b> stand at about 45° to the front corner, with the front wheels turned slightly toward you so the wheel face shows.</li><li><b>Low angle:</b> crouch to headlight height for a stronger look.</li><li><b>Side profile:</b> stay square to the car and keep the camera level.</li><li><b>Distance:</b> step back and zoom in. A wide lens used close distorts the car.</li><li><b>Details:</b> badge, wheel, headlight, interior and one close-up of the paint.</li></ul>`,
+        practice: "Shoot the same car from five angles and pick your strongest two.",
+        brief: "Walk around the car and demonstrate each angle with an on-screen example of good and distorted framing."
+      },
+      {
+        t: "Settings and shooting routine", min: 8,
+        body: `<ul><li><b>Aperture:</b> f/5.6 to f/8 for a sharp car.</li><li><b>ISO and shutter:</b> base ISO, and 1/125 s or faster handheld. Use a tripod at dusk.</li><li><b>White balance:</b> choose daylight or set it from a gray card so the paint color stays true.</li><li><b>Exposure:</b> protect the highlights on the paint, then check the histogram.</li></ul><ol><li>Check the car is clean.</li><li>Position the car for clean reflections.</li><li>Shoot wide shots first, then angles, then details, then the interior.</li><li>Walk around once more to check the horizon, distractions and wheel angle.</li></ol>`,
+        practice: "Run the full routine on one car in under 30 minutes.",
+        brief: "Timed full run-through with a checklist on screen."
+      },
+      {
+        t: "Common mistakes and fixes", min: 6,
+        body: `<ul><li><b>You in the reflection:</b> step back, zoom in, or change your angle.</li><li><b>Messy background reflected:</b> move the car.</li><li><b>Dirty paint:</b> wipe the car before each series.</li><li><b>Harsh midday sun:</b> move into shade or wait for better light.</li><li><b>Distortion:</b> use a longer lens and more distance.</li><li><b>Tilted horizon:</b> use the grid on the screen.</li><li><b>Wheels pointing away:</b> turn them toward the camera.</li></ul><p>Keep safety in mind: watch your footing around the car, and never step back into a roadway.</p>`,
+        practice: "Review your photos and find two mistakes from this list. Re-shoot to fix them.",
+        brief: "Five bad photos with fixes, and a short note on safety when stepping back."
+      }
+    ]
+  }
+};
+
+/**
+ * Course 1: Food and drink hero video. The first lesson explains why a flat log profile such as
+ * S-Log3 is not needed for a cinematic, ready-to-post look. Written draft; needs expert review.
+ */
+COURSES[1] = {
+  outcome: "shoot a cinematic vertical food or drink clip in-camera, with no log profile and no grading.",
+  lessons: [
+    {
+      t: "You don’t always need S-Log3", min: 5,
+      body: `<p>Many beginners hear that a cinematic look needs S-Log3. It doesn’t. For clips you plan to post on Instagram, you can get a rich, cinematic look in-camera, with no log profile and no color grading.</p><ul><li><b>What S-Log3 is:</b> a very flat profile built to be color graded afterwards. Straight out of the camera it looks gray and washed out.</li><li><b>What it costs you:</b> it usually needs a higher ISO than normal profiles, careful exposure, and a grade before it looks right. Underexposed log footage gets noisy fast.</li><li><b>What does the work:</b> the cinematic look comes mostly from light, contrast, depth of field, motion and framing. All of those happen before the camera profile.</li><li><b>Social apps recompress video,</b> so a clean, well-lit, well-exposed clip tends to hold up better than flat footage you have to rescue.</li></ul><p><b>Use S-Log3 when</b> you will definitely grade the footage, you need to match several cameras, or the scene is extremely contrasty. Otherwise, choose your camera’s standard or neutral profile and build the look with light.</p>`,
+      practice: "Shoot a 10-second clip of a drink in your camera’s standard or neutral profile, using the light setup in lesson 2. Watch it on your phone.",
+      brief: "Open by comparing the same drink in a flat log profile straight out of camera and in a standard profile with good light. Say plainly that log is optional."
+    },
+    {
+      t: "Build the look with light", min: 8, studio: ["Food", 1],
+      body: `<p>Contrast is what makes food look cinematic, and you create it with light, not the profile.</p><ol><li>Use one large soft source and put it behind or beside the drink, not in front. Backlight makes liquid glow and shows steam and condensation.</li><li>Add a white card in front to lift the shadows just enough to show the food.</li><li>Add a black card on the shadow side to keep the contrast deep.</li><li>Turn off room lights and set white balance manually (daylight, about 5500 K) so the color stays steady.</li></ol>`,
+      practice: "Shoot the same drink with the light in front, beside and behind. Pick the version that feels most cinematic.",
+      brief: "Overhead rig shot, then three light positions on the same drink, side by side, with a black card added at the end."
+    },
+    {
+      t: "Camera settings for a cinematic look", min: 8,
+      body: `<ul><li><b>Frame rate:</b> 24 fps (or 25 if that is your standard).</li><li><b>Shutter:</b> about double the frame rate, so 1/48 or 1/50. Faster shutters look jittery.</li><li><b>Aperture:</b> f/2.8 to f/4 for a softer background. Use an ND filter outdoors to keep that aperture.</li><li><b>ISO:</b> base ISO, raised only if you must.</li><li><b>Picture profile:</b> your camera’s standard or neutral profile, with sharpening and saturation near default.</li><li><b>White balance:</b> manual, never auto.</li><li><b>Shape:</b> shoot vertical (9:16) for Instagram and keep the main action in the middle, because apps put buttons and text near the edges.</li></ul>`,
+      practice: "Set the camera exactly as listed, then shoot the same clip once with auto white balance and once with manual. Compare the color.",
+      brief: "Screen-record the camera menu while setting each value. Show the jittery fast shutter next to the correct one."
+    },
+    {
+      t: "Movement and framing for vertical", min: 8,
+      body: `<ul><li><b>Slow push-in:</b> move a slider or your whole body forward over five seconds.</li><li><b>Pour shot:</b> keep the camera still and let the pour and steam do the movement.</li><li><b>Reveal:</b> start behind a prop and slide to show the drink.</li><li><b>Braced handheld:</b> elbows tucked, camera close to your chest, short moves only.</li></ul><p>Plan the first and last frame of every move. Keep each shot about three to five seconds and always shoot a still frame first and last, because you’ll need clean starts and ends.</p>`,
+      practice: "Shoot three five-second moves: a slow push-in, a pour, and a reveal.",
+      brief: "Show each move on a slider and handheld. Show the vertical frame guides on screen."
+    },
+    {
+      t: "Full shoot and common mistakes", min: 9,
+      body: `<ol><li>Hero shot: the finished drink or dish, wide and still.</li><li>Pour or action shot.</li><li>Detail: steam, ice, condensation, texture.</li><li>Hands entering the frame.</li><li>Final hero frame, held for three seconds.</li></ol><ul><li><b>Flat, gray footage:</b> a log profile with no grade. Switch to a standard profile.</li><li><b>Jittery motion:</b> shutter too fast. Use 1/48 or 1/50.</li><li><b>Color shifts:</b> auto white balance. Set it manually.</li><li><b>Blown highlights on glass and ice:</b> lower the exposure and soften the light.</li><li><b>Noise:</b> underexposed. Add light, don’t raise ISO.</li></ul><p><b>Safety:</b> keep hot liquids and glassware away from the table edge, and tell someone where you are when you shoot alone in a kitchen.</p>`,
+      practice: "Shoot the full five-clip sequence in under 20 minutes.",
+      brief: "Timed full shoot with the five-clip list on screen, then the mistakes with before and after."
+    }
+  ]
+};
+
+COURSES[15] = {
+  outcome: "take sharp, well-lit, well-framed photos with a phone or any camera, and understand what the controls do.",
+  lessons: [
+    { t: "You already have what you need", min: 4,
+      body: `<p>Welcome. You don’t need to know anything yet, and you don’t need to buy anything yet.</p><ul><li><b>Your phone is enough.</b> Modern phone cameras are very good, and everything here works with one.</li><li><b>A camera is optional.</b> It gives you more control, but it won’t fix bad light or a messy background.</li><li><b>What matters most:</b> light, what you put in the frame, and keeping the camera steady.</li></ul><p>Start with one habit: <b>wipe your lens</b> with a soft, clean cloth. A smudged lens is the most common reason a phone photo looks hazy.</p><p>Hear a word you don’t know? Open the <a href="#glossary">glossary</a>. Every term is explained in plain language.</p>`,
+      practice: "Wipe your lens, then take 10 photos of one object near a window. Don’t worry about quality yet.",
+      brief: "Warm, friendly opener. Show a phone, a basic camera and a cloth. Say clearly that no gear purchase is needed." },
+    { t: "How a camera sees: three controls in plain words", min: 8, studio: ["Portrait", 0],
+      body: `<p>A photo is light landing on a sensor. <b>Exposure</b> means how bright or dark the photo ends up. Three things control it.</p><ul><li><b>Aperture:</b> how wide the lens opens. Wider means more light and a blurrier background. It is written f/1.8, f/4, f/8, and a <i>smaller</i> number means a <i>wider</i> opening.</li><li><b>Shutter speed:</b> how long the camera collects light, such as 1/125 of a second. Fast freezes movement; slow blurs it and lets in more light.</li><li><b>ISO:</b> how sensitive the camera is. Higher ISO brightens dark scenes but adds grainy specks called noise.</li></ul><p><b>On a phone,</b> all three are automatic. You still have two powerful controls: tap the screen to choose what is in focus, then slide the brightness control up or down.</p><p><b>On a camera,</b> start in Auto or Program mode and learn one control at a time.</p>`,
+      practice: "On your phone, tap a bright area and then a dark area of the same scene. Watch how the brightness changes.",
+      brief: "Use a simple window analogy: how wide it opens, how long it stays open, how sensitive the film is. Screen-record tapping and sliding exposure on a phone." },
+    { t: "Light is everything", min: 8,
+      body: `<p>Beginners often blame the camera when the real problem is the light.</p><ul><li><b>Soft light</b> comes from a large source, like a window or a cloudy sky. Shadows are gentle and faces and food look pleasant.</li><li><b>Hard light</b> comes from a small, bright source, like direct midday sun. Shadows are sharp and harsh.</li><li><b>Direction:</b> light from the front looks flat, light from the side shows shape and texture, and light from behind makes a glow around the subject.</li><li><b>Best times outdoors:</b> early morning and late afternoon, often called <i>golden hour</i>, when sunlight is warm and soft.</li><li><b>Indoors:</b> place your subject near a window, turn off the room lights so the colors don’t mix, and let the window light come from the side.</li></ul>`,
+      practice: "Place one object by a window and photograph it with the light from the front, the side and behind. Pick your favorite.",
+      brief: "Same object by a window in three positions, shown side by side, then harsh midday sun next to soft window light." },
+    { t: "Framing: how to make a photo look intentional", min: 8,
+      body: `<ol><li><b>Choose one subject.</b> Decide what the photo is about before you press the button.</li><li><b>Check the background.</b> Look at all four edges for clutter and bright spots.</li><li><b>Get closer.</b> Walk toward your subject instead of zooming. Beginners usually stand too far away.</li><li><b>Use the grid.</b> Turn on your phone’s grid lines and place the subject near a line or crossing. This is the <i>rule of thirds</i>.</li><li><b>Change your height.</b> Try eye level, lower and higher. A small change can make a plain photo look special.</li><li><b>Keep it level.</b> Use the grid to keep horizons and table edges straight.</li></ol>`,
+      practice: "Photograph one subject five ways: far, close, from above, from low down, and off-center.",
+      brief: "Show five versions of the same subject and say what changed in each. Show phone grid lines turned on." },
+    { t: "Sharp photos: focus and steadiness", min: 6,
+      body: `<ul><li><b>Tap to focus.</b> Tap the most important part of your subject, such as the eyes or the front of the food.</li><li><b>Hold still.</b> Use two hands, tuck your elbows into your sides, breathe out slowly and press. Leaning on a wall or table helps a lot.</li><li><b>Give it light.</b> In dark scenes the camera uses a slow shutter, which causes blur. Move somewhere brighter.</li><li><b>Zoom with your feet.</b> Digital zoom lowers quality. Walk closer instead.</li><li><b>Check your result.</b> Zoom into the photo to see whether the key part is sharp before you move on.</li></ul>`,
+      practice: "Take the same photo three times: holding the phone loosely, with elbows tucked, and resting on a table. Compare sharpness.",
+      brief: "Show blur from loose hands versus a braced shot, at full zoom on screen." },
+    { t: "Your first real shoot, step by step", min: 10,
+      body: `<ol><li><b>Pick something simple:</b> a drink, a pair of shoes, a plant, or a friend who is happy to help.</li><li><b>Choose the light:</b> near a window, or outside in the shade on a bright day.</li><li><b>Clean up:</b> wipe the lens, clear the background and check the edges of the frame.</li><li><b>Shoot 20 photos:</b> change distance, height and angle as you go.</li><li><b>Choose your best 3:</b> which has the best light, the cleanest background and the sharpest subject?</li><li><b>Get feedback:</b> upload your best one in your learning path and try the suggestion on a re-shoot.</li></ol><p><b>Common beginner mistakes:</b> a dirty lens, harsh midday sun, cluttered backgrounds, standing too far away, and rushing. Fix one at a time.</p><p><b>Stay safe:</b> watch your surroundings when you shoot outside, stay away from roads and edges, and tell someone where you are. Don’t shoot alone in unfamiliar places at night.</p>`,
+      practice: "Run the six steps on a subject of your choice and upload your best photo for feedback.",
+      brief: "Real-time first shoot with a beginner volunteer. End with three photos and a short reflection on what improved." }
+  ]
+};

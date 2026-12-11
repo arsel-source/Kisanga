@@ -1,0 +1,25 @@
+{
+  "name": "studio-protocol",
+  "version": "0.4.0",
+  "private": true,
+  "description": "Studio Protocol: problem-first shooting guidance, courses and Virtual Studio for solo creators.",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "npx serve src",
+    "build": "node tools/build-single.mjs",
+    "format": "prettier --write \"src/**/*.{js,css,html}\" \"netlify/**/*.mjs\" \"tools/*.mjs\" \"tests/*.mjs\"",
+    "test": "node tests/smoke.mjs",
+    "test:single": "npm run build && node tests/smoke.mjs --single",
+    "build:site": "node tools/build-site.mjs",
+    "export:lessons": "node tools/export-lessons.mjs",
+    "test:backend": "node tests/backend.mjs",
+    "test:functions": "node tests/functions.test.mjs",
+    "test:all": "npm test && npm run test:backend && npm run test:functions"
+  },
+  "devDependencies": {
+    "playwright": "^1.50.0",
+    "prettier": "^3.3.0"
+  }
+}

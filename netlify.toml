@@ -1,0 +1,7 @@
+# Netlify settings. Deploy from Git (or the Netlify CLI) so the functions are included.
+[build]
+  command = "node tools/build-site.mjs"
+  publish = "dist-site"
+
+[functions]
+  directory = "netlify/functions"

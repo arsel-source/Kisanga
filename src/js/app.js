@@ -30,7 +30,8 @@ function route() {
   $("#links").innerHTML = [["learn", "Learn"], ["shoot", "Shoot"], ["plan", "Plan"]].map(function(n) {
     return '<a href="#' + n[0] + '" class="' + (n[0] == cur ? "on" : "") + '">' + n[1] + "</a>";
   }).join("");
-  $("#pf").className = "pf" + (cur == "profile" || cur == "lab" ? " on" : "");
+  $("#pf").className = "pf" + (h == "profile" || h == "lab" ? " on" : "");
+  $("#pr").className = "pf" + (h == "membership" ? " on" : "");
   if (h == "learn") lres();
   montage();
   if (h == "studio") studioInit();

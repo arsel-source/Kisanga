@@ -32,6 +32,9 @@ function planButton(p, m) {
     var cur = planIs(p[0]);
     return '<button class="' + (cur ? "" : "sec") + '" data-mem="' + p[0] + '"' + (cur ? " disabled" : "") + ">" + (cur ? "Your plan ✓" : "Choose " + p[0]) + "</button>";
   }
+  var link = BUY[p[0]] && BUY[p[0]][yearly ? "year" : "month"];
+  if (link) return '<a class="btn" href="' + esc(link) + '" target="_blank" rel="noopener">Buy ' + p[0] + "</a>";
+  if (WAITLIST_URL) return '<a class="btn sec" href="' + esc(WAITLIST_URL) + '" target="_blank" rel="noopener">Join the waitlist</a>';
   return '<button class="' + (m == p[0] ? "" : "sec") + '" data-mem="' + p[0] + '">' + (m == p[0] ? "Preview selected ✓" : "Preview this plan") + "</button>";
 }
 function acMsg(t) {

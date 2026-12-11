@@ -468,6 +468,10 @@ body.phone:not(.frame) #shell {
 }
 .phone .pf {
   order: 2;
+  padding: 6px 11px;
+}
+nav .pf + .pf {
+  margin-left: 6px;
 }
 .phone .links {
   order: 3;

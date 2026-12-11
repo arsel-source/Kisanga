@@ -12,7 +12,7 @@ function shootView() {
       + ["A portrait of a friend", "My product has glare", "A car in the sun", "A plate of food", "A room or building", "An event at night", "I'm new, where do I start?"].map(function(x) {
     return '<button class="sec" data-ex="' + esc(x) + '">' + esc(x) + "</button>";
   }).join("")
-      + '</div><button id="go">Get an answer →</button><a class="card" href="#course-15" style="margin-top:18px;display:block"><span class="tag">Free</span><h3>New to photography? Start here</h3><span class="mut">Six short lessons. Just a phone. No experience needed.</span></a></div><div class="mont" id="mont">'
+      + '</div><button id="go">Get an answer →</button><a class="card" href="#course-15" style="margin-top:18px;display:block"><span class="tag">Free</span><h3>New to photography? Start here</h3><span class="mut">Six short lessons. Just a phone. No experience needed.</span></a><p class="mut sm" style="margin-top:12px"><a href="#membership">See plans and pricing</a></p></div><div class="mont" id="mont">'
       + [0, 1, 2, 3, 4, 5].map(function(i) {
     return '<div class="slide' + (i ? "" : " on") + '" style="background-image:var(--pic' + i + ')"></div>';
   }).join("")

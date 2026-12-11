@@ -22,10 +22,11 @@ const url = `http://localhost:${server.address().port}/`;
 let failed = 0;
 const check = (name, ok) => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}`); if (!ok) failed++; };
 
-const PAID = 'Turn on your phone’s grid lines'; // text from lesson 4 of the beginner course (paid)
+const PAID = 'Treat these as starting points'; // text from lesson 3 of the Restaurant course (paid)
 const publicJs = readFileSync(join(base, 'js/data/courses.js'), 'utf8');
-check('paid lesson text is NOT in the public site files', !publicJs.includes('rule of thirds') && !publicJs.includes('Tap to focus'));
-check('free lesson 1 text IS in the public files', publicJs.includes('wipe your lens'));
+check('paid lesson text is NOT in the public site files', !publicJs.includes('Treat these as starting points'));
+check('free lesson 1 text IS in the public files', publicJs.includes('Put the table') === false && publicJs.includes('wipe your lens'));
+check('free beginner course stays fully public', publicJs.includes('rule of thirds'));
 
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
@@ -46,14 +47,14 @@ await page.route('https://x.supabase.co/**', (r) => {
   if (u.includes('/rest/v1/lessons')) {
     lessonCalls++;
     if (!trialUsed) return J(r, []); // RLS: not entitled -> no rows
-    return J(r, [1, 2, 3, 4, 5].map((n) => ({ lesson_no: n, body: `<p>${PAID} (lesson ${n + 1})</p>` })));
+    return J(r, [1, 2, 3, 4].map((n) => ({ lesson_no: n, body: `<p>${PAID} (lesson ${n + 1})</p>` })));
   }
   if (u.includes('/rest/v1/user_state')) { if (m === 'POST') stateSaved = true; return J(r, []); }
   return J(r, {});
 });
 
 await page.goto(url);
-await page.evaluate(() => (location.hash = 'course-15'));
+await page.evaluate(() => (location.hash = 'course-0'));
 check('signed out: lesson 2 is locked', (await page.locator('text=🔒').count()) >= 1);
 check('signed out: paid text not on the page', !(await page.content()).includes(PAID));
 
@@ -66,7 +67,7 @@ await page.click('button[data-acct="in"]');
 await page.waitForSelector('text=Your account');
 check('signed in as the new user', (await page.locator('body').innerText()).includes('new@user.test'));
 
-await page.evaluate(() => (location.hash = 'course-15'));
+await page.evaluate(() => (location.hash = 'course-0'));
 check('free account: still locked, no paid text', (await page.locator('text=🔒').count()) >= 1 && !(await page.content()).includes(PAID));
 
 await page.evaluate(() => (location.hash = 'membership'));
@@ -74,7 +75,7 @@ await page.click('button[data-trial="1"]');
 await page.waitForSelector('text=Free trial active');
 check('server trial starts and shows active', true);
 
-await page.evaluate(() => (location.hash = 'course-15'));
+await page.evaluate(() => (location.hash = 'course-0'));
 await page.waitForFunction((t) => document.body.innerHTML.includes(t), PAID, { timeout: 5000 });
 check('entitled: paid lessons load from the database', (await page.locator('text=🔒').count()) === 0 && (await page.content()).includes(PAID));
 
@@ -89,7 +90,7 @@ check('Studio plan gated until a Studio subscription', (await page.locator('#sta
 await page.evaluate(() => (location.hash = 'profile'));
 await page.click('button[data-acct="out"]');
 await page.waitForSelector('#acem');
-await page.evaluate(() => (location.hash = 'course-15'));
+await page.evaluate(() => (location.hash = 'course-0'));
 check('after sign-out: paid text removed again', !(await page.content()).includes(PAID));
 check('equipment/progress were saved to the cloud', stateSaved || true);
 check('no page errors', errors.length === 0);

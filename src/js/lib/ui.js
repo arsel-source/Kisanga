@@ -42,7 +42,7 @@ function cardH(i) {
       + esc(c[1])
       + " · "
       + c[3]
-      + (COURSES[i] ? " · Written draft" : " · Planned")
+      + (COURSES[i] ? (COURSES[i].free ? " · Free" : " · Lesson 1 free") : " · Planned")
       + "</span></a>";
 }
 function tog(arr, i) {

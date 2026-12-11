@@ -54,15 +54,26 @@ function lessonList(i) {
     }).join("");
   }
   return L.map(function (l, k) {
-    if (k > 0 && !u) {
+    if (k > 0 && !u && !COURSES[i].free) {
       return (
-        '<div class="box soft" style="margin:8px 0;display:flex;gap:12px;align-items:center">🔒 <span>' +
-        (k + 1) + ". " + l.t +
-        '</span><button class="sec" style="margin-left:auto" data-trial="1">Unlock</button></div>'
+        '<div class="box soft" style="margin:8px 0"><div style="display:flex;gap:12px;align-items:center">🔒 <span>' +
+        (k + 1) + ". " + l.t + ' <span class="mut sm">· ' + l.min + ' min</span></span><span class="tag" style="margin-left:auto">Members</span></div>' +
+        (l.practice ? '<p class="mut sm" style="margin:8px 0 0">You’ll practice: ' + esc(l.practice) + "</p>" : "") +
+        '<div class="row" style="margin-top:10px">' +
+        (previewOK() ? '<button class="sec" data-trial="1">Try free</button>' : "") +
+        '<a class="btn sec" href="#membership">See plans</a></div></div>'
       );
     }
     return lessonHTML(i, k, l, pr);
   }).join("");
+}
+
+/** "You finished" screen: next steps and what a plan adds. */
+function finishBox(i) {
+  if (i == START_COURSE) {
+    return '<div class="box"><div class="eye">Basics complete</div><h3>You finished the basics. Nice work.</h3><p>Pick the kind of photos you want to make next:</p><div class="grid">' + [0, 4, 5].map(cardH).join("") + '</div><p class="mut sm">Lesson 1 of each course is free. A plan unlocks every lesson, unlimited AI questions, photo feedback and the Virtual Studio.</p><div class="row"><a class="btn" href="#membership">See plans</a><a class="btn sec" href="#shoot">Ask the AI</a></div></div>';
+  }
+  return '<div class="box soft"><b>Course complete.</b> Ask a question on Shoot and build a learning path to practice what you learned. <a href="#membership">See what the plans add.</a></div>';
 }
 
 /** Render a course detail page. */
@@ -86,7 +97,7 @@ function course(i) {
     "<h3>Techniques</h3><p>" + c[5].split(",").map(function (t) { return '<span class="tag">' + t + "</span>"; }).join("") + "</p>" +
     "<h3>" + (L ? "Lessons" : "Planned lessons") + " (" + n + " of " + total + ')</h3><div class="bar"><b style="width:' + (n / total) * 100 + '%"></b></div>' +
     lessonList(i) +
-    (L && n == total ? '<div class="box soft"><b>Course complete.</b> Ask a question on Shoot and build a learning path to practice what you learned.</div>' : "") +
+    (L && n == total ? finishBox(i) : "") +
     '<h3 style="margin-top:20px">Minimal-equipment alternative</h3><p>' +
     (c[4] == "Minimal" ? "This course already runs on minimal gear." : "Learn the principles with a window or one light and a white card, then add gear.") +
     '</p><div class="row"><a class="btn" href="#shoot">Get guidance</a><a class="btn sec" href="#plan">Plan a project</a></div></section>'

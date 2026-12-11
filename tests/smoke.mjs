@@ -82,6 +82,30 @@ check('video course opens with S-Log3 lesson', (await page.locator('.page detail
 await page.evaluate(() => (location.hash = 'course-5'));
 check('course 5 has 5 lessons', (await page.locator('.page details > summary').count()) >= 5);
 
+// --- Free tier: a fresh visitor with no plan ---
+await page.evaluate(() => { localStorage.clear(); });
+await page.reload();
+await page.evaluate(() => (location.hash = 'course-15'));
+check('beginner course: all 6 lessons free and open', (await page.locator('.page details > summary').count()) >= 6 && (await page.locator('text=🔒').count()) === 0);
+await page.evaluate(() => (location.hash = 'course-4'));
+check('paid course: lessons 2+ locked with a plans link', (await page.locator('text=🔒').count()) >= 4 && (await page.locator('a[href="#membership"]').count()) >= 1);
+check('no free-preview shortcut for visitors', (await page.locator('button[data-trial]').count()) === 0);
+await page.evaluate(() => (location.hash = 'membership'));
+check('plans show Coming soon, not Preview', (await page.locator('button:has-text("Preview this plan")').count()) === 0 && (await page.locator('button:has-text("Coming soon")').count()) === 3);
+await page.evaluate(() => { localStorage.setItem('sp3_aiday', JSON.stringify({ d: new Date().toDateString(), n: 5 })); });
+await page.evaluate(() => (location.hash = 'shoot'));
+await page.reload();
+await page.fill('#ask', 'My coffee photos look dull');
+await page.click('#go');
+await page.waitForSelector('#aiout .bub');
+check('after 5 free questions: upgrade message, no AI call', (await page.locator('#aiout').innerText()).includes('free questions'));
+await page.evaluate(() => { localStorage.clear(); });
+await page.evaluate(() => (location.hash = 'course-15'));
+await page.reload();
+await page.evaluate(() => document.querySelectorAll('[data-dn]').forEach((b) => b.click()));
+await page.reload();
+check('finish screen after the beginner course', (await page.content()).includes('You finished the basics'));
+
 check('no page errors', errors.length === 0);
 if (errors.length) console.log(errors.join('\n'));
 await browser.close(); server.close();

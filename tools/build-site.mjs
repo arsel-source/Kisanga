@@ -10,7 +10,10 @@ cpSync(join(root, "src"), out, { recursive: true });
 
 if (process.env.PROTECT_CONTENT === "true") {
   const { COURSES, head } = loadCourses();
-  for (const c of Object.values(COURSES)) c.lessons.forEach((l, k) => { if (k > 0) l.body = null; });
+  for (const c of Object.values(COURSES)) {
+  c.lessons.forEach((l) => { delete l.b; }); // raw copy of the text carried over from the source, never needed at runtime
+  if (!c.free) c.lessons.forEach((l, k) => { if (k > 0) l.body = null; });
+}
   writeFileSync(join(out, "js/data/courses.js"), head + "var COURSES = " + JSON.stringify(COURSES) + ";\n");
   console.log("PROTECT_CONTENT: paid lesson text removed from the public site");
 }

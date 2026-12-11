@@ -5,6 +5,13 @@
  */
 
 /** True during the 7-day free preview or when any plan is previewed. */
+function previewOK() {
+  try {
+    if (/[?&]preview=1/.test(location.search)) sv("devpreview", true);
+  } catch (e) {
+  }
+  return ALLOW_DEMO_TRIAL || OWNER || !!ld("devpreview", false);
+}
 function unlocked() {
   if (BACKEND) return !!(ME && ME.entitled);
   var t = ld("trial", null);
@@ -20,6 +27,10 @@ function trialBox() {
           + " left. All lessons in the draft course are unlocked." : '<b>Try everything free for 7 days</b><br><span class="mut">No payment needed in this prototype. Unlocks every lesson in the draft course.</span><div class="row"><button data-trial="1">Start free preview</button></div>')
       + "</div>";
 }
+/** What the free tier includes, shown above the plans when the preview shortcut is off. */
+function freeBox() {
+  return '<div class="box soft"><b>Free, no account needed</b><ul class="sm"><li>Beginner course: all 6 lessons</li><li>Glossary</li><li>' + FREE_AI_DAILY + ' AI questions a day</li><li>Lesson 1 of every course</li></ul><span class="mut sm">Plans unlock every course, unlimited AI, photo feedback and the Virtual Studio.</span></div>';
+}
 function profile() {
   return '<section class="page"><h2>Profile</h2>' + accountBox() + '<div class="box"><h3>My equipment</h3><p class="mut sm">Used to prefill your setup in Shoot.</p>'
       + gearChips(PG.g, "data-pg")
@@ -32,7 +43,7 @@ function profile() {
 function membership() {
   var m = ld("member", "");
   return '<section class="page"><div class="eye">Membership</div><a class="mut" href="#profile">← Profile</a><h2 style="margin-top:12px">Start exploring. Go deeper when you need to.</h2><p class="mut">Visitors get sample lessons and the planner. Proposed pricing and usage allowances are not final. Checkout is not connected. set.a.light 3D is a separate desktop app by elixxier Software GmbH; no partnership or bundled license is implied.</p>'
-      + (BACKEND ? accountBox() + serverTrialBox() : trialBox())
+      + (BACKEND ? accountBox() + serverTrialBox() : previewOK() ? trialBox() : freeBox())
       + '<div class="row"><button data-bill="0" class="'
       + (yearly ? "sec" : "")
       + '">Monthly</button><button data-bill="1" class="'

@@ -170,6 +170,7 @@ COURSES[1] = {
 };
 
 COURSES[15] = {
+  free: true, // every lesson is free
   outcome: "take sharp, well-lit, well-framed photos with a phone or any camera, and understand what the controls do.",
   lessons: [
     { t: "You already have what you need", min: 4,

@@ -17,3 +17,11 @@ var BUY = {
 };
 /** Optional: a link to a waitlist form, shown on plans that have no buy link yet. */
 var WAITLIST_URL = "";
+
+/** Free tier: AI questions per day without a plan (the server enforces its own limits in back-end mode). */
+var FREE_AI_DAILY = 5;
+/**
+ * Public builds do not offer the free "preview any plan" shortcut, because it is stored in the visitor's browser and
+ * would let anyone unlock everything. Owners can turn it on for testing by opening the site once with ?preview=1.
+ */
+var ALLOW_DEMO_TRIAL = false;

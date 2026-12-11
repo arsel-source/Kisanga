@@ -35,6 +35,7 @@ function planButton(p, m) {
   var link = BUY[p[0]] && BUY[p[0]][yearly ? "year" : "month"];
   if (link) return '<a class="btn" href="' + esc(link) + '" target="_blank" rel="noopener">Buy ' + p[0] + "</a>";
   if (WAITLIST_URL) return '<a class="btn sec" href="' + esc(WAITLIST_URL) + '" target="_blank" rel="noopener">Join the waitlist</a>';
+  if (!previewOK()) return '<button class="sec" disabled>Coming soon</button>';
   return '<button class="' + (m == p[0] ? "" : "sec") + '" data-mem="' + p[0] + '">' + (m == p[0] ? "Preview selected ✓" : "Preview this plan") + "</button>";
 }
 function acMsg(t) {

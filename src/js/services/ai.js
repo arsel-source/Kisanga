@@ -24,6 +24,26 @@ setTimeout(function() {
     showAI();
   }
 }, 1e4);
+/**
+ * Free daily AI allowance for visitors without a plan. Counted in the browser, so it is a soft limit until accounts are
+ * connected; in back-end mode the server enforces the real limit. Returns the questions left, or -1 when unlimited.
+ */
+function freeLeft() {
+  if (typeof BACKEND != "undefined" && BACKEND) return -1;
+  if (typeof unlocked == "function" && unlocked()) return -1;
+  var u = ld("aiday", { d: "", n: 0 }), today = new Date().toDateString();
+  return u.d == today ? Math.max(0, FREE_AI_DAILY - u.n) : FREE_AI_DAILY;
+}
+function useFree() {
+  if (freeLeft() < 0) return;
+  var u = ld("aiday", { d: "", n: 0 }), today = new Date().toDateString();
+  sv("aiday", { d: today, n: (u.d == today ? u.n : 0) + 1 });
+  var l = freeLeft(), o = $("#aiout"), d = document.createElement("div");
+  d.className = "mut sm";
+  d.style.margin = "6px 0";
+  d.innerHTML = l ? l + " of " + FREE_AI_DAILY + " free questions left today" : 'That was your last free question today. <a href="#membership">See plans</a>';
+  if (o) o.appendChild(d);
+}
 /** Show the AI panel or the offline fallback tips. */
 function showAI() {
   var a = $("#aion"), b = $("#aioff"), st = $("#aistat");
@@ -44,6 +64,12 @@ function addB(c) {
 /** Send one message to the AI and stream the reply into #aiout. */
 async function aiSend(q, img) {
   if (!AI || !q || !$("#aiout")) return;
+  var left = freeLeft();
+  if (left === 0) {
+    addB("me").textContent = q;
+    addB("").innerHTML = "You’ve used today’s " + FREE_AI_DAILY + ' free questions. They reset tomorrow. <a href="#membership">See plans</a> for unlimited questions and photo feedback.';
+    return;
+  }
   var first = !AIH.length;
   AIH.push({ role: "user", content: (first ? SYS + "\n\nUSER DATA:\n" + ctx() + "\n\nQuestion: " : "") + q });
   addB("me").textContent = q;
@@ -56,6 +82,7 @@ async function aiSend(q, img) {
     if (img && F.file && (await AI.limits()).images) o.images = [F.file];
     var r = await AI(AIH.slice(), o);
     out.textContent = r.text;
+    useFree();
     AIH.push({ role: "assistant", content: r.text });
     F.ai = 1;
   } catch (err) {

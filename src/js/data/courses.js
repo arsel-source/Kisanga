@@ -317,3 +317,244 @@ COURSES[16] = {
   }
 ]
 };
+
+COURSES[2] = {
+  outcome: "photograph clothing on a person with one light, clear poses and a clean background, and choose your best frames.",
+  lessons: [
+  {
+    "t": "Plan the shoot before the model arrives",
+    "min": 7,
+    "body": "<p>A calm shoot starts on paper. Spend ten minutes before anyone arrives.</p><ol><li>Write the <b>goal</b>: for example, five full-length photos and five close-ups of one outfit.</li><li>Pick a <b>plain background</b>: a white wall, a paper roll or a sheet hung flat.</li><li>Make a <b>shot list</b> of poses and crops so you never stand there wondering what is next.</li><li>Tell the model the time, the clothing to bring and what you are photographing.</li></ol><p>People relax when the person behind the camera knows what is happening next.</p>",
+    "practice": "Write a shot list of 10 photos for one outfit: five full-length, three half-length, two details.",
+    "brief": "Show a written shot list on a clipboard, then the same list used during a real shoot. Show the set with the background hung and the light marked on the floor.",
+    "studio": [
+      "Portrait",
+      0
+    ]
+  },
+  {
+    "t": "One light, three positions",
+    "min": 8,
+    "body": "<p>One window or one lamp is enough. Where you put it changes the whole look.</p><ul><li><b>Front and slightly high:</b> clean and even. Safe for clothing because you see fabric and color clearly.</li><li><b>45 degrees to the side:</b> adds shape and shows fabric texture. Your best default.</li><li><b>Side (90 degrees):</b> dramatic, shows texture strongly but leaves half the outfit dark.</li></ul><p>Add a white card or sheet on the dark side to lift shadows. Keep the light big and close for soft light.</p>",
+    "practice": "Photograph the same outfit with the light at front, 45 degrees and side. Compare the fabric and the shadows and keep the best.",
+    "brief": "Same person, same pose, three light positions shown side by side. Show a white card being moved in.",
+    "studio": [
+      "Portrait",
+      0
+    ]
+  },
+  {
+    "t": "Posing that looks natural",
+    "min": 8,
+    "body": "<p>Most people freeze when a camera points at them. Give simple directions instead of asking them to 'just relax'.</p><ul><li>Give one thing to do at a time: 'Step forward with your left foot.'</li><li>Use movement: walking, turning, adjusting a sleeve. Natural motion beats a stiff stance.</li><li>Angle the body slightly, not square to the camera. Shoulders and hips at an angle look more relaxed.</li><li>Show the pose yourself. A quick demo works better than words.</li></ul><p>Shoot a few frames of each pose and keep going. The best frame is often between poses.</p>",
+    "practice": "Direct a friend through five simple poses with one instruction each. Shoot five frames of each.",
+    "brief": "Show direction in real time: the instruction, the pose, the result. Include one awkward frame and how you fixed it."
+  },
+  {
+    "t": "Show the clothing, not just the person",
+    "min": 7,
+    "body": "<p>For a clothing shoot, the clothes are the subject.</p><ul><li>Shoot <b>full-length</b> so the whole outfit and fit are clear.</li><li>Add <b>half-length</b> for the top, neckline or jacket.</li><li>Add <b>details</b>: stitching, buttons, fabric texture, a logo.</li><li>Check for creases, loose threads and lint before you start. Steam or smooth the clothes between outfits.</li><li>Keep colors true. Use one light source and avoid colored walls near the model.</li></ul><p>Do the full set for every outfit in the same order so the pictures match.</p>",
+    "practice": "Shoot one outfit with full-length, half-length and three detail photos. Check color and creases.",
+    "brief": "Show the steam and lint check, then the three crops from one outfit in order. Compare a creased and a smooth garment."
+  },
+  {
+    "t": "Pick the best frames and finish the set",
+    "min": 7,
+    "body": "<p>A set only works if every picture belongs with the others.</p><ol><li>Delete soft focus, closed eyes and awkward poses first.</li><li>Choose the sharpest frame of each pose.</li><li>Check the set side by side: same brightness, same color, same crop style.</li><li>Choose five finished photos and write one sentence about why each works.</li></ol><p>Finally, keep a copy of the originals and name your files so you can find them.</p>",
+    "practice": "Select your best 10 from the shoot, then narrow to five. Write why each one made the set.",
+    "brief": "Screen-record a contact sheet of 40 frames being narrowed to 10 and then 5, with a spoken reason for each cut."
+  }
+]
+};
+
+COURSES[3] = {
+  outcome: "film a short lookbook video of an outfit with one light, steady movement and clear shots that cut together.",
+  lessons: [
+  {
+    "t": "What a lookbook video is made of",
+    "min": 7,
+    "body": "<p>A lookbook video is a series of short clips that show clothes in motion. Think 5 to 8 seconds per clip.</p><ul><li>A <b>wide shot</b> of the whole outfit.</li><li>A <b>medium shot</b> of the top half.</li><li>A <b>detail shot</b> of fabric or accessories.</li><li>A <b>movement shot</b>: a turn, a walk, a sleeve adjust.</li></ul><p>Film each clip long enough to cut: hold still for two seconds at the start and end.</p>",
+    "practice": "Write a list of six clips for one outfit with the shot type and how long each should run.",
+    "brief": "Show a finished 20-second lookbook, then break it into its six clips on screen."
+  },
+  {
+    "t": "One-light setup for video",
+    "min": 8,
+    "body": "<p>Video needs steady light. A window or a continuous lamp both work.</p><ul><li>Place the light 45 degrees from the model, slightly above eye level.</li><li>Use a white sheet or card on the other side to soften shadows.</li><li>Turn off other lights to avoid mixed color.</li><li>Check the exposure on the face and the clothing, not just the background.</li></ul><p>If you shoot near a window, shoot at the same time of day for every clip so the light matches.</p>",
+    "practice": "Set one light and a white card. Film 10 seconds of a person turning and check that clothing and face are both well lit.",
+    "brief": "Show the light, card and model from above, then compare a bad setup with the fixed one.",
+    "studio": [
+      "Portrait",
+      0
+    ]
+  },
+  {
+    "t": "Steady handheld and simple movement",
+    "min": 8,
+    "body": "<p>Shaky video looks cheap. You can fix most of it without a gimbal.</p><ul><li>Tuck your elbows in and hold the phone or camera with two hands.</li><li>Walk with bent knees, heel to toe, like you are sneaking.</li><li>Move slowly. Slow moves look expensive.</li><li>Use a tripod or a stack of books for static shots.</li></ul><p>Before you film, decide the move: push in, pan left, or hold. One move per clip.</p>",
+    "practice": "Film three clips: a held shot, a slow push-in and a slow pan. Compare the steadiness.",
+    "brief": "Show shaky and steady versions of the same move. Show the bent-knee walk from the side."
+  },
+  {
+    "t": "Directing movement and keeping clips short",
+    "min": 7,
+    "body": "<p>The model's movement carries the clip.</p><ul><li>Choose simple actions: turn, walk toward the camera, adjust a collar, look away.</li><li>Ask for the action three times so you have choices.</li><li>Film 8 to 10 seconds, then cut. Short clips edit more easily.</li><li>Always film a final clip of the outfit standing still. It is your safe cutaway.</li></ul><p>Check each clip on the screen before the model changes.</p>",
+    "practice": "Direct a friend through four simple movements, three takes each. Keep the best take of each.",
+    "brief": "Show the direction, three takes, and the chosen one. Include a bad take and why it was dropped."
+  },
+  {
+    "t": "Plan your finished lookbook",
+    "min": 7,
+    "body": "<p>You do not need editing skill yet. Plan the order while you film.</p><ol><li>Start with the wide shot of the outfit.</li><li>Follow with a medium shot, then a detail.</li><li>Add the movement clip in the middle.</li><li>End on a still frame of the full outfit.</li></ol><p>Label your files with the clip number so you can put them in order later.</p>",
+    "practice": "Film and label the six clips for one outfit in your planned order.",
+    "brief": "Show a labeled folder of clips in order and play them back to back as a short lookbook."
+  }
+]
+};
+
+COURSES[6] = {
+  outcome: "film a car from clear angles with steady, simple moves and safe preparation, so the clips cut into a short commercial.",
+  lessons: [
+  {
+    "t": "Safety and setup first",
+    "min": 7,
+    "body": "<p>Cars mean roads, parking lots and moving metal. Safety comes before the shot.</p><ul><li>Choose a <b>quiet, legal location</b>: an empty lot with permission, or private property.</li><li>Never stand in a road or on a blind curve. Never film while driving.</li><li>Tell someone where you are filming.</li><li>Park the car so the background is clean: no signs, bins or other cars.</li></ul><p>Wash the car before you film. Dirt shows more on video than you expect.</p>",
+    "practice": "Pick a location, check permission, and write down the background you want behind the car.",
+    "brief": "Show a clean versus a messy background, and the walk-through before filming begins. State clearly that safety comes first."
+  },
+  {
+    "t": "The six angles that sell a car",
+    "min": 8,
+    "body": "<p>Most car commercials are built from the same angles.</p><ol><li>Front three-quarter, slightly low.</li><li>Side profile, level.</li><li>Rear three-quarter.</li><li>Wheel and tire close-up.</li><li>Interior from the driver door.</li><li>Detail: badge, headlight, mirror.</li></ol><p>Film each angle for at least 8 seconds, held still, before you add movement.</p>",
+    "practice": "Film all six angles, 8 seconds each, held still. Label them.",
+    "brief": "Walk around a car and film each angle in turn. Show the finished set played in order.",
+    "studio": [
+      "Car",
+      0
+    ]
+  },
+  {
+    "t": "Slow camera moves",
+    "min": 8,
+    "body": "<p>A slow move turns a still shot into a commercial shot.</p><ul><li><b>Push in:</b> walk slowly toward the car.</li><li><b>Slide:</b> move sideways along the car at a steady pace.</li><li><b>Orbit:</b> walk a slow half-circle around the front.</li><li><b>Tilt up:</b> from the wheel to the roof.</li></ul><p>Walk with bent knees and keep the phone close to your body. Rehearse each move once without filming.</p>",
+    "practice": "Film four moves: push in, slide, orbit and tilt up. Choose the steadiest of each.",
+    "brief": "Show each move and its bad version. Show the walk and body position.",
+    "studio": [
+      "Car",
+      0
+    ]
+  },
+  {
+    "t": "Light and reflections on a moving shot",
+    "min": 8,
+    "body": "<p>Paint reflects everything. Control the reflections and the car looks smooth.</p><ul><li>Shoot early or late in the day for soft light.</li><li>Park so the car is not reflecting bright sky or you.</li><li>Wear dark clothes to reduce your reflection.</li><li>Film in open shade or overcast sky for the smoothest paint.</li></ul><p>A polarizing filter on a camera reduces glare, but position and timing help even without one.</p>",
+    "practice": "Film the same move once in harsh midday sun and once in shade or at golden hour. Compare the reflections.",
+    "brief": "Show reflections in direct sun versus shade, and the person in dark clothing. Show a polarizing filter if you have one.",
+    "studio": [
+      "Car",
+      3
+    ]
+  },
+  {
+    "t": "Build the 30-second car commercial",
+    "min": 7,
+    "body": "<p>Plan the order before you film.</p><ol><li>Open with a wide establishing shot.</li><li>Add three detail and angle shots.</li><li>Add one moving shot.</li><li>Finish on the front three-quarter hero angle.</li></ol><p>Plan about 3 seconds per clip. Film a few seconds extra at the start and end of each one.</p>",
+    "practice": "Film a shot list of 8 clips for one car, in the planned order.",
+    "brief": "Show the shot list, the clips in order and the finished 30-second sequence."
+  }
+]
+};
+
+COURSES[7] = {
+  outcome: "film a short food truck commercial: the truck, the food, the cook and the customers, with steady shots and good natural light.",
+  lessons: [
+  {
+    "t": "Plan a short food truck commercial",
+    "min": 7,
+    "body": "<p>A 30-second commercial needs only a few clips.</p><ul><li>The <b>truck</b> arriving or open for business.</li><li>The <b>cook</b> at work: hands, flame, pour.</li><li>The <b>food</b>: close-up hero shot.</li><li>A <b>customer</b> picking it up or eating.</li><li>A final shot with the name and the location.</li></ul><p>Ask the owner what makes the truck different and film that first.</p>",
+    "practice": "Write a five-shot plan for a food truck: truck, cook, food, customer and name.",
+    "brief": "Show a written shot plan on site, then the finished 30-second sequence."
+  },
+  {
+    "t": "Safe, polite filming on a working truck",
+    "min": 7,
+    "body": "<p>A working kitchen is hot, tight and busy. Respect it.</p><ul><li>Ask permission and agree on a time. Film outside rush hour.</li><li>Stay out of the cooking zone. Ask the cook to tell you when it is safe.</li><li>Do not block customers or the serving window.</li><li>Watch for traffic, cables and hot surfaces. Keep your bag out of the way.</li></ul><p>Be quick and thankful. A good first experience gets you invited back.</p>",
+    "practice": "Write five safety rules you will follow on a truck shoot and share them with the owner.",
+    "brief": "Show a quick check-in with the owner and the safe spots to stand. State the safety rules."
+  },
+  {
+    "t": "Natural light, outdoors and inside the truck",
+    "min": 8,
+    "body": "<p>Most food trucks are lit by the sun and a few bulbs.</p><ul><li>Shoot outdoors in the morning or late afternoon for soft, warm light.</li><li>Stand with the sun at your side or behind the food, not behind you.</li><li>Inside the truck, position yourself near the window for the best light.</li><li>Turn off the flash and avoid mixing orange bulbs with daylight.</li></ul><p>Check the screen. If the food looks dark, move closer to the light or raise exposure slightly.</p>",
+    "practice": "Film the same dish outside in soft light and inside in dim light. Compare color and brightness.",
+    "brief": "Show the dish in both light conditions and the window position inside the truck.",
+    "studio": [
+      "Food",
+      0
+    ]
+  },
+  {
+    "t": "Film the food and the action",
+    "min": 8,
+    "body": "<p>Food video sells with motion.</p><ul><li>Steam, a pour, a flip or a drizzle.</li><li>Hands working: chopping, wrapping, plating.</li><li>Close-ups of texture: melting cheese, crisp edges.</li><li>Slow, steady movement. A slow push toward the food is enough.</li></ul><p>Ask the cook to repeat the action so you get a clean take.</p>",
+    "practice": "Film six action clips of one dish: a pour, a flip, a wrap, a topping and two close-ups.",
+    "brief": "Show the cook repeating an action and the best take.",
+    "studio": [
+      "Food",
+      0
+    ]
+  },
+  {
+    "t": "Put the commercial together",
+    "min": 7,
+    "body": "<p>The order matters more than fancy editing.</p><ol><li>Start with the truck.</li><li>Show the cook.</li><li>Show the food close-up.</li><li>Show a customer.</li><li>End with the name and location.</li></ol><p>Each clip is about 3 to 5 seconds. Add the name on screen at the end.</p>",
+    "practice": "Film a final set of five clips in order and note the length of each.",
+    "brief": "Show the five clips played in order as a short commercial."
+  }
+]
+};
+
+COURSES[8] = {
+  outcome: "photograph a food truck and its food with natural light, clean framing and a few honest street moments.",
+  lessons: [
+  {
+    "t": "See the story of the truck",
+    "min": 7,
+    "body": "<p>Before you shoot, walk around the truck for five minutes.</p><ul><li>What does the truck look like from the street?</li><li>Where does the light hit the food and the window?</li><li>What is the most photogenic detail? A sign, a menu, a cook, a customer.</li><li>Where is the background cleanest?</li></ul><p>A good set tells a story: the truck, the person, the food, the customer.</p>",
+    "practice": "Write down five photos you will take, one for each part of the story.",
+    "brief": "Walk around a truck pointing out light, background and details."
+  },
+  {
+    "t": "The truck itself",
+    "min": 7,
+    "body": "<p>Take the truck from a few angles.</p><ul><li>A full shot from across the street, straight on.</li><li>A three-quarter shot with the serving window visible.</li><li>A close-up of the sign or menu.</li><li>Check for bins, poles and parked cars behind it.</li></ul><p>Shoot when the light is soft and the street is quiet.</p>",
+    "practice": "Photograph the truck from three angles and check each background.",
+    "brief": "Show a messy and a clean background for the same truck."
+  },
+  {
+    "t": "The food, up close",
+    "min": 8,
+    "body": "<p>Close-ups sell the food.</p><ul><li>Hold the dish near the window or in open shade.</li><li>Shoot from above or at a low angle depending on the dish.</li><li>Fill the frame with the food and remove extra clutter.</li><li>Tap to focus on the most important part.</li></ul><p>A hand holding the food adds scale and life.</p>",
+    "practice": "Photograph one dish from above and from a low angle. Keep the best.",
+    "brief": "Show the dish from both angles and the clutter being removed.",
+    "studio": [
+      "Food",
+      0
+    ]
+  },
+  {
+    "t": "People and moments",
+    "min": 7,
+    "body": "<p>People make street photos feel alive. Respect them.</p><ul><li>Ask the owner and the cook before you photograph them.</li><li>Ask customers for permission, or photograph hands and food instead.</li><li>Be quick and friendly. Show them the result if they ask.</li><li>Never photograph someone who says no.</li></ul><p>Hands, steam and a smile are enough to show the mood.</p>",
+    "practice": "Photograph the cook at work and one customer's hands taking the food, with permission.",
+    "brief": "Show how to ask permission and the resulting photos."
+  },
+  {
+    "t": "Choose and deliver the set",
+    "min": 7,
+    "body": "<p>Give the owner a small, strong set.</p><ol><li>Pick one truck photo, three food photos, two people photos.</li><li>Check brightness and color match.</li><li>Name files clearly, for example truck-01, food-02.</li><li>Send the set with a short note about how to use them.</li></ol><p>A set of six great photos beats forty average ones.</p>",
+    "practice": "Build a six-photo set for one truck and name the files.",
+    "brief": "Show the final set and the chosen order."
+  }
+]
+};

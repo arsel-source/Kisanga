@@ -32,7 +32,7 @@ function lessonHTML(i, k, l, pr) {
     dayLabel(i, k) + l.t +
     ' <span class="mut sm">· ' + l.min + " min</span>" + (done ? " ✓" : "") +
     "</summary>" +
-    '<div class="box soft sm" style="margin:10px 0">🎬 Video lesson coming soon</div>' +
+    '<div class="box soft sm" style="margin:10px 0">🎬 Video for this lesson is being filmed. The written lesson and practice task below work on their own, so you can start now.</div>' +
     (OWNER && l.brief
       ? '<details class="sm"><summary>Recording brief (owner only)</summary><p>' + esc(l.brief) + "</p></details>"
       : "") +

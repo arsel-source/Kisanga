@@ -61,7 +61,7 @@ await page.evaluate(() => (location.hash = 'course-0'));
 check('course 0 shows 5 lessons', (await page.locator('details, .box.soft').count()) >= 5);
 
 await page.evaluate(() => (location.hash = 'learn'));
-check('Learn shows 6 written courses', (await page.locator('#res > .grid > a.card').count()) === 6);
+check('Learn shows 11 written courses', (await page.locator('#res > .grid > a.card').count()) === 11);
 await page.evaluate(() => (location.hash = 'course-15'));
 check('beginner course has 6 lessons', (await page.locator('.page details > summary').count()) >= 6);
 await page.evaluate(() => (location.hash = 'course-16'));

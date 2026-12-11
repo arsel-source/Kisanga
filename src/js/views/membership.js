@@ -42,7 +42,7 @@ function profile() {
 }
 function membership() {
   var m = ld("member", "");
-  return '<section class="page"><div class="eye">Membership</div><a class="mut" href="#profile">← Profile</a><h2 style="margin-top:12px">Start exploring. Go deeper when you need to.</h2><p class="mut">Visitors get sample lessons and the planner. Proposed pricing and usage allowances are not final. Checkout is not connected. set.a.light 3D is a separate desktop app by elixxier Software GmbH; no partnership or bundled license is implied.</p>'
+  return '<section class="page"><div class="eye">Membership</div><a class="mut" href="#profile">← Profile</a><h2 style="margin-top:12px">Start exploring. Go deeper when you need to.</h2><p class="mut">Start free. Upgrade when you want every course and more AI help.</p><details class="sm"><summary class="mut">Fine print</summary><p class="mut sm">Prices are proposed and not final. Checkout is not connected yet. set.a.light 3D is a separate desktop app by elixxier Software GmbH; no partnership or bundled license is implied.</p></details>'
       + (BACKEND ? accountBox() + serverTrialBox() : previewOK() ? trialBox() : freeBox())
       + '<div class="row"><button data-bill="0" class="'
       + (yearly ? "sec" : "")
